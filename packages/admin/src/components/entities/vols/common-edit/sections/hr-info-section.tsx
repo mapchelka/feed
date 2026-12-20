@@ -43,7 +43,7 @@ export const HrInfoSection = ({
             </div>
             <div className={styles.fieldsGrid3}>
                 <Form.Item className={styles.fieldsGrid3Field} label="Роль" name="main_role" rules={Rules.required}>
-                    <Select {...rolesSelectProps} options={visibleRoleOptions} disabled={!canEditRole} />
+                    <Select {...roleSelectProps} options={visibleRoleOptions} disabled={!canEditRole} />
                 </Form.Item>
                 <Form.Item className={styles.fieldsGrid3Field} label="Право доступа" name="access_role">
                     <Select
