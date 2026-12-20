@@ -19,7 +19,7 @@ interface IProps {
     denyBadgeEdit: boolean;
     canEditGroupBadge: boolean;
     groupBadgeOptions: { label: string; value: string | number }[];
-    directionsProp: SelectProps;
+    directionsProps: SelectProps;
     person: PersonEntity | null;
 }
 
@@ -27,7 +27,7 @@ export const VolInfoSection = ({
     denyBadgeEdit,
     canEditGroupBadge,
     groupBadgeOptions,
-    directionsProp,
+    directionsProps,
     person
 }: IProps) => {
     const form = Form.useFormInstance();
@@ -42,9 +42,9 @@ export const VolInfoSection = ({
     const allowEmptyDirections = ALLOW_EMPTY_DIRECTIONS_ROLES.has(mainRole);
     const allowRoleEdit = useCanAccess({ action: 'role_edit', resource: 'volunteers' });
     const onDirectionsOpenChange = useCallback(() => {
-        directionsProp.onSearch?.('');
-    }, [directionsProp.onSearch]);
-    const shouldHideDirectionTags = (directionsValue?.length ?? 0) > 0 && (directionsProp.options?.length ?? 0) === 0;
+        directionsProps.onSearch?.('');
+    }, [directionsProps.onSearch]);
+    const shouldHideDirectionTags = (directionsValue?.length ?? 0) > 0 && (directionsProps.options?.length ?? 0) === 0;
 
     useLayoutEffect(() => {
         if (!showSectionPhoto) {
@@ -148,8 +148,8 @@ export const VolInfoSection = ({
                                         <Select
                                             mode="multiple"
                                             disabled={!allowRoleEdit && !!person}
-                                            {...directionsProp}
-                                            loading={shouldHideDirectionTags || directionsProp.loading}
+                                            {...directionsProps}
+                                            loading={shouldHideDirectionTags || directionsProps.loading}
                                             autoClearSearchValue
                                             onOpenChange={onDirectionsOpenChange}
                                             maxTagCount={shouldHideDirectionTags ? 0 : undefined}

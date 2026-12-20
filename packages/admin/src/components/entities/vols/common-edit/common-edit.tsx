@@ -1,7 +1,7 @@
-import { Form, Modal, type SelectProps } from 'antd';
+import { Form, Modal } from 'antd';
 import { useSelect as useAntdSelect } from '@refinedev/antd';
 import { useList, useSelect } from '@refinedev/core';
-import { type ChangeEvent, useEffect, useMemo, useState } from 'react';
+import { type ChangeEvent, useEffect, useState } from 'react';
 
 import type {
     FeedTypeEntity,
@@ -10,8 +10,7 @@ import type {
     KitchenEntity,
     DirectionEntity,
     StatusEntity,
-    TransportEntity,
-    VolunteerRoleEntity
+    TransportEntity
 } from 'interfaces';
 import useCanAccess from '../use-can-access';
 import useVisibleDirections from '../use-visible-directions';
@@ -35,6 +34,7 @@ import { NEW_API_URL } from 'const';
 import { useLocation, useParams } from 'react-router';
 import { isVolunteerActivatedStatusValue } from 'shared/helpers/volunteer-status';
 import { useVolunteerFormReadinessGate, VOLUNTEER_FORM_READINESS_GATES } from '../volunteer-form-readiness';
+import { useVolunteerRoleEdit } from '../use-volunteer-role-edit';
 
 export const CommonEdit = () => {
     const form = Form.useFormInstance();
@@ -121,27 +121,11 @@ export const CommonEdit = () => {
               ]
             : []
     });
-    const { result: volunteerRolesResult } = useList<VolunteerRoleEntity>({
-        resource: 'volunteer-roles',
-        pagination: { mode: 'off' }
+
+    const { selectProps: roleSelectProps } = useVolunteerRoleEdit({
+        form
     });
-    const volunteerRoleOptions = useMemo<NonNullable<SelectProps['options']>>(
-        () =>
-            (volunteerRolesResult.data ?? [])
-                .map(({ id, name }) => ({
-                    value: id,
-                    label: name
-                }))
-                .sort((left, right) => String(left.label).localeCompare(String(right.label), 'ru')),
-        [volunteerRolesResult.data]
-    );
-    const roleSelectProps = useMemo<SelectProps>(
-        () => ({
-            options: volunteerRoleOptions,
-            loading: volunteerRolesResult.isLoading
-        }),
-        [volunteerRoleOptions, volunteerRolesResult.isLoading]
-    );
+
     const { options: transportsOptions } = useSelect<TransportEntity>({ resource: 'transports', optionLabel: 'name' });
     const { options: statusesOptions } = useSelect<StatusEntity>({
         resource: 'statuses',
@@ -194,7 +178,7 @@ export const CommonEdit = () => {
                         denyBadgeEdit={denyBadgeEdit}
                         canEditGroupBadge={canEditGroupBadge}
                         groupBadgeOptions={groupBadgeOptions}
-                        directionsProp={directionsSelectProps}
+                        directionsProps={directionsSelectProps}
                         person={person}
                     />
                 </section>

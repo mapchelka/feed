@@ -3,7 +3,6 @@ import { useSelect } from '@refinedev/antd';
 
 import { Rules } from 'components/form';
 import type { AccessRoleEntity, PersonEntity } from 'interfaces';
-import { useVolunteerRoleEdit } from '../../use-volunteer-role-edit';
 
 import styles from '../../common.module.css';
 
@@ -18,11 +17,6 @@ export const HrInfoSection = ({
     roleSelectProps: SelectProps;
 }) => {
     const form = Form.useFormInstance();
-
-    const { canEditRole, roleOptions: visibleRoleOptions } = useVolunteerRoleEdit({
-        form,
-        roleOptions: roleSelectProps.options ?? []
-    });
 
     const { selectProps: accessRoleselectProps } = useSelect<AccessRoleEntity>({
         resource: 'access-roles',
@@ -43,7 +37,7 @@ export const HrInfoSection = ({
             </div>
             <div className={styles.fieldsGrid3}>
                 <Form.Item className={styles.fieldsGrid3Field} label="Роль" name="main_role" rules={Rules.required}>
-                    <Select {...roleSelectProps} options={visibleRoleOptions} disabled={!canEditRole} />
+                    <Select {...roleSelectProps} />
                 </Form.Item>
                 <Form.Item className={styles.fieldsGrid3Field} label="Право доступа" name="access_role">
                     <Select

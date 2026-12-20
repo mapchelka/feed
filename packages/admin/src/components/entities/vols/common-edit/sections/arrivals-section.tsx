@@ -409,7 +409,7 @@ function ArrivalItem({
 
     const roleField = (
         <Form.Item className={styles.arrivalDetailField} label="Роль" name={[index, 'role']} rules={Rules.required}>
-            <Select {...roleSelectProps} showSearch optionFilterProp="label" filterOption={filterSelectLabelMatches} />
+            <Select {...roleSelectProps} />
         </Form.Item>
     );
 
